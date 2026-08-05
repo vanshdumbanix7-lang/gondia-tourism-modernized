@@ -1,0 +1,205 @@
+/* ---------- Stars ---------- */
+.gt-stars {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.gt-star {
+  display: inline-flex;
+  cursor: default;
+}
+
+.gt-stars.is-interactive .gt-star {
+  cursor: pointer;
+  transition: transform 0.15s var(--ease);
+}
+
+.gt-stars.is-interactive .gt-star:hover {
+  transform: scale(1.15);
+}
+
+/* ---------- Review section ---------- */
+.gt-reviews {
+  margin-top: 44px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.gt-reviews-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.gt-reviews-head h3 {
+  font-family: var(--font-display);
+  color: var(--forest);
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.gt-reviews-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gt-reviews-avg {
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.gt-reviews-count {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.gt-reviews-empty-summary {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- Form ---------- */
+.gt-review-form {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  margin-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gt-review-form-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.gt-review-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  resize: vertical;
+}
+
+.gt-review-form textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.gt-review-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gt-review-delete {
+  background: none;
+  border: none;
+  color: #a3302b;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.gt-review-delete:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Review list ---------- */
+.gt-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gt-review-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  background: var(--paper);
+}
+
+.gt-review-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gt-review-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-family: var(--font-display);
+}
+
+.gt-review-card-head strong {
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.gt-review-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.gt-review-delete-inline {
+  margin-left: auto;
+  font-size: 0.78rem;
+}
+
+.gt-review-comment {
+  margin-top: 10px;
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.gt-review-signin-hint {
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.gt-review-signin-hint a {
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .gt-review-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gt-review-delete {
+    margin-left: 0;
+  }
+}

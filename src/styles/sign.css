@@ -1,0 +1,190 @@
+.gt-sign {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-image: linear-gradient(160deg, rgba(15,36,25,0.78) 0%, rgba(15,36,25,0.55) 100%), url('../assets/pro2.jpeg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.gt-sign h1 {
+  text-align: center;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--paper);
+  margin-bottom: 30px;
+}
+
+.gt-sign .container {
+  background: var(--paper);
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 40px 36px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.gt-sign h2 {
+  font-size: 1.8rem;
+  color: var(--ink);
+}
+
+.gt-sign hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+
+.gt-sign input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  margin: 8px 0;
+  font-size: 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--ivory);
+  color: var(--text);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.gt-sign input::placeholder {
+  color: var(--text-muted);
+}
+
+.gt-sign input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18);
+}
+
+.gt-sign .name-box {
+  display: flex;
+  gap: 10px;
+}
+
+.gt-sign .name-box input {
+  width: 50%;
+}
+
+.gt-sign select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  margin: 8px 0;
+  font-size: 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--ivory);
+  color: var(--text);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.gt-sign select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18);
+}
+
+.gt-sign .remember-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-start;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.gt-sign .remember-row input[type='checkbox'] {
+  width: auto;
+  height: auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+.gt-sign .form-error {
+  background: rgba(178, 44, 44, 0.1);
+  color: #b22c2c;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.gt-sign .form-success {
+  background: rgba(31, 77, 58, 0.1);
+  color: var(--forest);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.gt-sign .switch-row {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  cursor: default;
+}
+
+.gt-sign .switch-row a {
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.gt-sign button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.gt-sign p {
+  color: var(--forest);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.gt-sign h3 {
+  margin-top: 6px;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.gt-sign .btn {
+  background: var(--forest);
+  color: var(--paper);
+  border: none;
+  width: 100%;
+  max-width: 220px;
+  height: 48px;
+  cursor: pointer;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-top: 14px;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.gt-sign .btn:hover {
+  background: var(--forest-light);
+  transform: translateY(-2px);
+}
+
+.gt-sign a {
+  text-decoration: none;
+}

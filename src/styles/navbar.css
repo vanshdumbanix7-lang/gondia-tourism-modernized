@@ -1,0 +1,306 @@
+.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  background: rgba(255, 253, 248, 0.72);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.site-navbar.is-scrolled {
+  padding: 12px 48px;
+  box-shadow: var(--shadow-card);
+}
+
+.site-navbar .logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-navbar .logo-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+}
+
+.site-navbar .logo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.site-navbar .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.site-navbar .nav-links a {
+  position: relative;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  padding: 6px 0;
+  transition: color 0.25s var(--ease);
+}
+
+.site-navbar .nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s var(--ease);
+}
+
+.site-navbar .nav-links a:hover {
+  color: var(--forest);
+}
+
+.site-navbar .nav-links a:hover::after {
+  width: 100%;
+}
+
+.site-navbar .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.site-navbar .account-menu {
+  position: relative;
+}
+
+.site-navbar .account-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--forest);
+  font-size: 0;
+  line-height: 1;
+  letter-spacing: normal;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.site-navbar .account-btn svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.site-navbar .account-btn:hover {
+  background: var(--ivory);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.site-navbar .account-dropdown-wrap {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding-top: 10px; /* invisible bridge so hover never gaps between button and menu */
+  z-index: 200;
+}
+
+.site-navbar .account-dropdown {
+  min-width: 160px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  animation: gt-dropdown-in 0.18s var(--ease);
+}
+@keyframes gt-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-navbar .account-dropdown a {
+  display: block;
+  padding: 12px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.site-navbar .account-dropdown a:hover {
+  background: var(--ivory);
+  color: var(--forest);
+}
+
+.site-navbar .account-dropdown .logout-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.site-navbar .account-dropdown .logout-link:hover {
+  background: var(--ivory);
+  color: var(--forest);
+}
+
+.site-navbar .account-dropdown a + a {
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Search ---------- */
+.site-navbar .nav-search {
+  position: relative;
+}
+
+.site-navbar .search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--forest);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.site-navbar .search-btn:hover {
+  background: var(--ivory);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.site-navbar .nav-search-form {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 6px 6px 18px;
+  box-shadow: var(--shadow-soft);
+  z-index: 200;
+  animation: gt-dropdown-in 0.18s var(--ease);
+}
+
+.site-navbar .nav-search-form input {
+  width: 220px;
+  border: none;
+  outline: none;
+  font-size: 0.92rem;
+  background: transparent;
+  color: var(--text);
+}
+
+.site-navbar .nav-search-form button {
+  border: none;
+  background: var(--forest);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s var(--ease);
+}
+
+.site-navbar .nav-search-form button:hover {
+  background: var(--forest-deep);
+}
+
+/* ---------- Avatar / logged-in touches ---------- */
+.site-navbar .account-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--gold-light);
+  font-weight: 800;
+  font-size: 0.95rem;
+  font-family: var(--font-display);
+}
+
+.site-navbar .account-dropdown-hi {
+  display: block;
+  padding: 12px 18px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+@media (max-width: 780px) {
+  .site-navbar .nav-search-form {
+    right: -40px;
+  }
+  .site-navbar .nav-search-form input {
+    width: 150px;
+  }
+}
+
+@media (max-width: 780px) {
+  .site-navbar {
+    padding: 16px 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .site-navbar .nav-right {
+    width: 100%;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .site-navbar .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+}

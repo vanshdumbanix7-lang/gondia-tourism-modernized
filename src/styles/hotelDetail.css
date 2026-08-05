@@ -1,0 +1,105 @@
+.gt-hotel-detail .hd-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.gt-hotel-detail .hd-stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 1.1rem;
+  color: rgba(246, 242, 231, 0.35);
+}
+
+.gt-hotel-detail .hd-stars .star.filled {
+  color: var(--gold-light);
+}
+
+.gt-hotel-detail .hd-rating-text {
+  font-size: 0.9rem;
+  color: rgba(246, 242, 231, 0.85);
+}
+
+.gt-hotel-detail .hd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.gt-hotel-detail .hd-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.25s var(--ease), transform 0.2s var(--ease);
+}
+
+.gt-hotel-detail .hd-call-btn:hover {
+  background: var(--forest-deep);
+  transform: translateY(-2px);
+}
+
+.gt-hotel-detail .hd-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.gt-hotel-detail .hd-chip {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.gt-hotel-detail .pd-info-card dd a {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+}
+
+.gt-hotel-detail .pd-info-card dd a:hover {
+  color: var(--gold);
+}
+
+.gt-hotel-detail .hd-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.gt-hotel-detail .hd-price {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--forest);
+}
+
+.gt-hotel-detail .hd-price-unit {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.gt-hotel-detail .hd-related-price {
+  display: block;
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--forest);
+  font-size: 0.9rem;
+}

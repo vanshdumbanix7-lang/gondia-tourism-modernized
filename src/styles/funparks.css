@@ -1,0 +1,187 @@
+.gt-funparks {
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.gt-funparks header {
+  text-align: center;
+  padding: 100px 20px 70px;
+  background: linear-gradient(160deg, var(--forest-deep) 0%, var(--forest) 100%);
+  color: var(--paper);
+}
+
+.gt-funparks header::before {
+  content: 'FAMILY DAY OUT';
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+}
+
+.gt-funparks header h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  color: var(--paper);
+}
+
+.gt-funparks header p {
+  font-size: 1.1rem;
+  margin-top: 14px;
+  color: rgba(246, 242, 231, 0.82);
+}
+
+.gt-funparks .fp-grid {
+  width: 90%;
+  max-width: 1280px;
+  margin: 64px auto 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+.gt-funparks .fp-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fp-rise 0.6s var(--ease) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+@keyframes fp-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gt-funparks .fp-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-soft);
+}
+
+.gt-funparks .fp-media {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+}
+
+.gt-funparks .fp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--ivory);
+  transition: transform 0.6s var(--ease);
+}
+
+.gt-funparks .fp-card:hover .fp-media img {
+  transform: scale(1.08);
+}
+
+.gt-funparks .fp-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(4px);
+}
+
+.gt-funparks .fp-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 22px 20px;
+}
+
+.gt-funparks .fp-body h2 {
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.gt-funparks .fp-tagline {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.gt-funparks .fp-summary {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.gt-funparks .fp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.gt-funparks .fp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.gt-funparks .fp-arrow {
+  transition: transform 0.3s var(--ease);
+}
+
+.gt-funparks .fp-card:hover .fp-cta {
+  color: var(--gold);
+}
+
+.gt-funparks .fp-card:hover .fp-arrow {
+  transform: translateX(4px);
+}
+
+.gt-funparks footer {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  padding: 46px 20px;
+  margin-top: 50px;
+}
+
+.gt-funparks footer h3 {
+  color: var(--gold-light);
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+}
+
+.gt-funparks footer p {
+  margin-top: 8px;
+  color: rgba(246, 242, 231, 0.72);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .gt-funparks .fp-grid {
+    grid-template-columns: 1fr;
+  }
+}

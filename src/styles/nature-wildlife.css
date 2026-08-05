@@ -1,0 +1,209 @@
+.gt-nature-wildlife {
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.gt-nature-wildlife .hero {
+  height: 46vh;
+  min-height: 320px;
+  background-image: linear-gradient(180deg, rgba(15,36,25,0.2) 0%, rgba(15,36,25,0.72) 100%), url('../assets/forest.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.gt-nature-wildlife .hero-content {
+  color: var(--paper);
+  padding: 20px;
+}
+
+.gt-nature-wildlife .hero-content h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  color: var(--paper);
+}
+
+.gt-nature-wildlife .hero-content p {
+  font-size: 1.1rem;
+  margin-top: 12px;
+  color: var(--gold-light);
+}
+
+.gt-nature-wildlife .intro-strip {
+  max-width: 900px;
+  margin: 40px auto 0;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.gt-nature-wildlife .intro-strip p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.gt-nature-wildlife .nw-grid {
+  width: 90%;
+  max-width: 1280px;
+  margin: 56px auto 70px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+.gt-nature-wildlife .nw-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateY(18px);
+  animation: nw-rise 0.6s var(--ease) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+@keyframes nw-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gt-nature-wildlife .nw-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-soft);
+}
+
+.gt-nature-wildlife .nw-media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.gt-nature-wildlife .nw-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--ivory);
+  transition: transform 0.6s var(--ease);
+}
+
+.gt-nature-wildlife .nw-card:hover .nw-media img {
+  transform: scale(1.08);
+}
+
+.gt-nature-wildlife .nw-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 36, 25, 0) 55%, rgba(15, 36, 25, 0.55) 100%);
+}
+
+.gt-nature-wildlife .nw-type-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(4px);
+}
+
+.gt-nature-wildlife .nw-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 22px 20px;
+}
+
+.gt-nature-wildlife .nw-body h2 {
+  color: var(--ink);
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.gt-nature-wildlife .nw-tagline {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.gt-nature-wildlife .nw-summary {
+  line-height: 1.6;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.gt-nature-wildlife .nw-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.gt-nature-wildlife .nw-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.gt-nature-wildlife .nw-arrow {
+  transition: transform 0.3s var(--ease);
+}
+
+.gt-nature-wildlife .nw-card:hover .nw-cta {
+  color: var(--gold);
+}
+
+.gt-nature-wildlife .nw-card:hover .nw-arrow {
+  transform: translateX(4px);
+}
+
+.gt-nature-wildlife .highlight {
+  width: 88%;
+  max-width: 900px;
+  margin: 30px auto 90px;
+  background: linear-gradient(160deg, var(--forest-deep) 0%, var(--forest) 100%);
+  color: var(--paper);
+  text-align: center;
+  padding: 56px 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.gt-nature-wildlife .highlight h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  margin-bottom: 16px;
+  color: var(--paper);
+}
+
+.gt-nature-wildlife .highlight p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(246, 242, 231, 0.85);
+  max-width: 60ch;
+  margin: 0 auto;
+}

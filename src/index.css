@@ -1,0 +1,156 @@
+/* ============================================================
+   Gondia Tourism — Design Tokens
+   Palette drawn from the district itself: deep forest canopy,
+   the gold of ripening paddy fields ("Rice City of Maharashtra"),
+   monsoon-wet bark, and the pale mist of early morning over the lakes.
+   ============================================================ */
+:root {
+  /* Colour */
+  --ink: #0f2419;
+  --forest: #1f4d3a;
+  --forest-deep: #143026;
+  --forest-light: #2f6b4f;
+  --gold: #c9a227;
+  --gold-light: #e4c560;
+  --ivory: #f6f2e7;
+  --paper: #fffdf8;
+  --bark: #4a3527;
+  --text: #1a2620;
+  --text-muted: #5c6b62;
+  --line: rgba(15, 36, 25, 0.12);
+
+  /* Type */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Manrope', 'Segoe UI', Arial, sans-serif;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --shadow-soft: 0 20px 50px -25px rgba(15, 36, 25, 0.35);
+  --shadow-card: 0 12px 30px -18px rgba(15, 36, 25, 0.28);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+p {
+  line-height: 1.7;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Reusable "eyebrow" label — small caps gold tag used above headings */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* Reusable loading/error states for pages that fetch places/hotels from
+   the API (Tourism, Waterfall, FunParks, NatureWildlife, PlaceDetail,
+   Hotel, HotelDetail, SearchResults). */
+.gt-state {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  text-align: center;
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-size: 1.02rem;
+}
+
+.gt-state.gt-state-error {
+  color: #b23a3a;
+}
+
+.gt-state-retry {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.gt-state-retry:hover {
+  border-color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

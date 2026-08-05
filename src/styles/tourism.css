@@ -1,0 +1,253 @@
+.gt-tourism {
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.gt-tourism .hero {
+  height: 60vh;
+  min-height: 420px;
+  background-image: linear-gradient(180deg, rgba(15,36,25,0.25) 0%, rgba(15,36,25,0.72) 100%), url('../assets/gondia1.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--paper);
+  padding: 0 24px;
+}
+
+.gt-tourism .hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  color: var(--paper);
+  max-width: 16ch;
+}
+
+.gt-tourism .hero p {
+  font-size: 1.1rem;
+  color: var(--gold-light);
+  margin-top: 14px;
+  letter-spacing: 0.02em;
+}
+
+.gt-tourism .hero-quicklinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.gt-tourism .hero-quicklinks a {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 242, 231, 0.35);
+  background: rgba(246, 242, 231, 0.1);
+  color: var(--paper);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.gt-tourism .hero-quicklinks a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.gt-tourism .tourism-section {
+  scroll-margin-top: 100px;
+}
+
+.gt-tourism .tourism-section:nth-child(even) {
+  background: var(--ivory);
+  padding-bottom: 40px;
+}
+
+.gt-tourism .category {
+  text-align: center;
+  margin: 84px 0 34px;
+  padding: 0 24px;
+}
+
+.gt-tourism .category-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.gt-tourism .category h2 {
+  color: var(--ink);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.gt-tourism .category-desc {
+  max-width: 640px;
+  margin: 14px auto 0;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.gt-tourism .view-all {
+  text-align: center;
+  margin: 30px 0 20px;
+}
+
+.gt-tourism .view-all a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--forest);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--gold);
+  transition: gap 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.gt-tourism .view-all a:hover {
+  gap: 12px;
+  color: var(--gold);
+}
+
+.gt-tourism .place-grid,
+.gt-tourism .fun-section {
+  width: 90%;
+  max-width: 1180px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.gt-tourism .place-card,
+.gt-tourism .fun-card,
+.gt-tourism .lake-card {
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.gt-tourism .place-card:hover,
+.gt-tourism .fun-card:hover,
+.gt-tourism .lake-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.gt-tourism .place-card img,
+.gt-tourism .lake-card img,
+.gt-tourism .fun-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  background: var(--ivory);
+}
+
+.gt-tourism .place-card h3,
+.gt-tourism .fun-card h3,
+.gt-tourism .lake-card h3 {
+  padding: 18px 18px 6px;
+  font-size: 1.15rem;
+}
+
+.gt-tourism .place-card p {
+  padding: 0 18px 18px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.gt-tourism .fun-card h3,
+.gt-tourism .lake-card h3 {
+  text-align: center;
+  padding: 18px;
+}
+
+.gt-tourism .timeline {
+  width: 90%;
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gt-tourism .timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.gt-tourism .timeline-item img {
+  width: 260px;
+  min-width: 260px;
+  height: 180px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--ivory);
+}
+
+.gt-tourism .timeline-item h3 {
+  margin-bottom: 8px;
+}
+
+.gt-tourism .timeline-item p {
+  color: var(--text-muted);
+}
+
+.gt-tourism .lake-layout {
+  width: 90%;
+  max-width: 1180px;
+  margin: auto;
+  display: flex;
+  gap: 26px;
+}
+
+.gt-tourism .lake-card {
+  flex: 1;
+  text-align: center;
+}
+
+.gt-tourism .lake-card img {
+  height: 230px;
+}
+
+.gt-tourism footer {
+  margin-top: 90px;
+  background: var(--ink);
+  color: rgba(246, 242, 231, 0.75);
+  text-align: center;
+  padding: 26px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .gt-tourism .place-grid,
+  .gt-tourism .fun-section,
+  .gt-tourism .lake-layout {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+  .gt-tourism .timeline-item {
+    flex-direction: column;
+  }
+  .gt-tourism .timeline-item img {
+    width: 100%;
+  }
+}

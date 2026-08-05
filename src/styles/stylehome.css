@@ -1,0 +1,662 @@
+.gt-home {
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+/* ---------- Hero ---------- */
+.gt-home .hero {
+  height: 88vh;
+  min-height: 560px;
+  max-height: 920px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.gt-home .hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+}
+.gt-home .hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(15, 36, 25, 0.55) 0%, rgba(15, 36, 25, 0.32) 38%, rgba(15, 36, 25, 0.55) 72%, rgba(15, 36, 25, 0.92) 100%),
+    linear-gradient(90deg, rgba(15, 36, 25, 0.55) 0%, rgba(15, 36, 25, 0.05) 45%, rgba(15, 36, 25, 0.05) 55%, rgba(15, 36, 25, 0.35) 100%);
+}
+
+
+.gt-home .overlay {
+  position: relative;
+  padding: 0 48px;
+  color: var(--paper);
+  max-width: 780px;
+}
+
+.gt-home .hero-badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--gold-light);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+
+.gt-home .overlay h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+  color: var(--paper);
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  text-shadow: 0 4px 30px rgba(15, 36, 25, 0.35);
+}
+
+.gt-home .overlay p {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: rgba(246, 242, 231, 0.92);
+  margin-top: 18px;
+  max-width: 560px;
+  line-height: 1.5;
+}
+
+.gt-home .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 34px;
+}
+
+.gt-home .hero-btn-primary,
+.gt-home .hero-btn-secondary {
+  padding: 15px 34px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.gt-home .hero-btn-primary {
+  border: none;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.gt-home .hero-btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.gt-home .hero-btn-secondary {
+  border: 1.5px solid rgba(246, 242, 231, 0.6);
+  background: rgba(246, 242, 231, 0.08);
+  color: var(--paper);
+  backdrop-filter: blur(6px);
+}
+
+.gt-home .hero-btn-secondary:hover {
+  border-color: var(--paper);
+  background: rgba(246, 242, 231, 0.16);
+  transform: translateY(-2px);
+}
+
+/* ---------- Stats strip ---------- */
+.gt-home .stats-strip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  max-width: 1040px;
+  margin: -46px auto 0;
+  position: relative;
+  z-index: 5;
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 30px 20px;
+}
+
+.gt-home .stat-item {
+  flex: 1;
+  min-width: 130px;
+  text-align: center;
+  padding: 10px 16px;
+  border-right: 1px solid var(--line);
+}
+
+.gt-home .stat-item:last-child {
+  border-right: none;
+}
+
+.gt-home .stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.gt-home .stat-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Services (used on Services page too) ---------- */
+.gt-home .services {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin: 60px auto 90px;
+  padding: 0 40px;
+  max-width: 1100px;
+}
+
+.gt-home .card {
+  width: 270px;
+  background: var(--paper);
+  padding: 34px 26px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.gt-home .card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.gt-home .card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.gt-home .card p {
+  color: var(--text-muted);
+}
+
+/* ---------- Why Visit / gallery ---------- */
+.gt-home .about {
+  text-align: center;
+  margin-top: 90px;
+  padding: 0 24px;
+}
+
+.gt-home .section-tag {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.gt-home .section-tag.light {
+  color: var(--gold-light);
+}
+
+.gt-home .about h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.gt-home #hh1 {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin: 22px auto 0;
+  font-weight: 500;
+}
+
+.gt-home .gallery {
+  width: 100%;
+  max-width: 1440px;
+  margin: 56px auto 0;
+  padding: 0 24px;
+}
+
+.gt-home .tour-card {
+  width: 100%;
+  margin: 64px auto;
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  overflow: hidden;
+}
+
+.gt-home .reverse {
+  flex-direction: row-reverse;
+}
+
+.gt-home .tour-card img {
+  width: 52%;
+  height: 380px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.gt-home .tour-card:hover img {
+  transform: scale(1.035);
+}
+
+.gt-home .tour-content {
+  width: 48%;
+  text-align: left;
+  padding: 0 12px;
+}
+
+.gt-home .tour-content h2 {
+  margin-bottom: 18px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.gt-home .tour-content p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.gt-home .card-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.gt-home .card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--forest);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--forest);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease), gap 0.25s var(--ease);
+}
+
+.gt-home .card-cta .arrow {
+  transition: transform 0.25s var(--ease);
+}
+
+.gt-home .card-cta:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  transform: translateY(-2px);
+  gap: 14px;
+}
+
+/* ---------- Photo strip ---------- */
+.gt-home .photo-strip {
+  text-align: center;
+  margin-top: 110px;
+  padding: 0 24px;
+}
+
+.gt-home .photo-strip h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 40px;
+}
+
+.gt-home .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gt-home .photo-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 260px;
+}
+
+.gt-home .photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.gt-home .photo-item:hover img {
+  transform: scale(1.08);
+}
+
+.gt-home .photo-item span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 16px;
+  background: linear-gradient(0deg, rgba(15, 36, 25, 0.85), transparent);
+  color: var(--paper);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+/* ---------- Best time to visit ---------- */
+.gt-home .season-section {
+  text-align: center;
+  margin-top: 110px;
+  padding: 0 24px;
+}
+
+.gt-home .season-section h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 40px;
+}
+
+.gt-home .season-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 26px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gt-home .season-card {
+  flex: 1;
+  min-width: 240px;
+  max-width: 320px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 34px 26px;
+  text-align: left;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.gt-home .season-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+
+.gt-home .season-emoji {
+  font-size: 1.8rem;
+  margin-bottom: 14px;
+}
+
+.gt-home .season-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.gt-home .season-card p {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+/* ---------- Testimonials ---------- */
+.gt-home .testimonial-section {
+  text-align: center;
+  margin-top: 110px;
+  padding: 0 24px;
+}
+
+.gt-home .testimonial-section h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 40px;
+}
+
+.gt-home .testimonial-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 26px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gt-home .testimonial-card {
+  flex: 1;
+  min-width: 260px;
+  max-width: 340px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 32px 28px;
+  text-align: left;
+}
+
+.gt-home .testimonial-quote {
+  color: var(--text);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.gt-home .testimonial-author {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.gt-home .testimonial-name {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.gt-home .testimonial-place {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Contact section ---------- */
+.gt-home .contact-section {
+  margin-top: 110px;
+  background: var(--forest-deep);
+  padding: 80px 48px;
+}
+
+.gt-home .contact-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.gt-home .contact-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.gt-home .contact-text h2 {
+  color: var(--paper);
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  margin-bottom: 14px;
+}
+
+.gt-home .contact-text p {
+  color: rgba(246, 242, 231, 0.75);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  max-width: 420px;
+}
+
+.gt-home .contact-details {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.gt-home .contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.gt-home .contact-icon {
+  font-size: 1.3rem;
+}
+
+.gt-home .contact-item h4 {
+  color: var(--paper);
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+
+.gt-home .contact-item p {
+  color: rgba(246, 242, 231, 0.7);
+  font-size: 0.94rem;
+}
+
+.gt-home footer {
+  background: var(--ink);
+  color: rgba(246, 242, 231, 0.85);
+  margin-top: 0;
+  padding-top: 20px;
+}
+
+.gt-home .footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 50px 48px 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gt-home .footer-section {
+  width: 28%;
+  min-width: 220px;
+}
+
+.gt-home .footer-section h3 {
+  color: var(--paper);
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+}
+
+.gt-home .footer-section p {
+  margin-bottom: 10px;
+  font-size: 0.94rem;
+  color: rgba(246, 242, 231, 0.68);
+}
+
+.gt-home .footer-section a {
+  text-decoration: none;
+  color: rgba(246, 242, 231, 0.68);
+  transition: color 0.25s var(--ease);
+}
+
+.gt-home .footer-section a:hover {
+  color: var(--gold-light);
+}
+
+.gt-home .footer-bottom {
+  text-align: center;
+  padding: 18px;
+  font-size: 0.85rem;
+  color: rgba(246, 242, 231, 0.5);
+  border-top: 1px solid rgba(246, 242, 231, 0.12);
+}
+
+@media (max-width: 860px) {
+  .gt-home .hero {
+    height: 78vh;
+    min-height: 520px;
+  }
+  .gt-home .overlay {
+    padding: 0 28px;
+  }
+  .gt-home .hero-actions {
+    width: 100%;
+  }
+  .gt-home .hero-btn-primary,
+  .gt-home .hero-btn-secondary {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .gt-home .tour-card,
+  .gt-home .reverse {
+    flex-direction: column;
+    gap: 26px;
+    text-align: center;
+  }
+  .gt-home .tour-card img,
+  .gt-home .tour-content {
+    width: 100%;
+  }
+  .gt-home .tour-content {
+    text-align: center;
+  }
+  .gt-home .footer-section {
+    width: 100%;
+    text-align: center;
+  }
+  .gt-home .stats-strip {
+    margin-top: -30px;
+    padding: 20px 10px;
+  }
+  .gt-home .stat-item {
+    flex: 1 1 45%;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+  }
+  .gt-home .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gt-home .contact-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .gt-home .contact-item {
+    text-align: left;
+  }
+  
+}
+
+@media (max-width: 560px) {
+  .gt-home .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
