@@ -2,12 +2,7 @@ require("dotenv").config();
 
 const path = require("path");
 const express = require("express");
-app.use(cors({
-  origin: [
-    "https://gondia-tourism-modernized.vercel.app",
-    "http://localhost:5173"
-  ],
-}));
+const cors = require("cors");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -22,8 +17,12 @@ const adminPlacesRouter = require("./routes/adminPlaces");
 const adminHotelsRouter = require("./routes/adminHotels");
 
 const app = express();
-
-app.use(cors());
+app.use(cors({
+  origin: [
+    "https://gondia-tourism-modernized.vercel.app",
+    "http://localhost:5173"
+  ],
+}));
 app.use(express.json());
 
 // Serves uploaded/seeded images (e.g. /uploads/seed/waterfall.jpg) so
