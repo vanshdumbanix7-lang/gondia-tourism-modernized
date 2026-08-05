@@ -2,7 +2,12 @@ require("dotenv").config();
 
 const path = require("path");
 const express = require("express");
-const cors = require("cors");
+app.use(cors({
+  origin: [
+    "https://gondia-tourism-modernized.vercel.app",
+    "http://localhost:5173"
+  ],
+}));
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
