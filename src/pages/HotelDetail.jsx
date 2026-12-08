@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import ReviewSection from '../components/ReviewSection.jsx'
 import { LoadingState, ErrorState } from '../components/DataState.jsx'
@@ -79,13 +80,60 @@ export default function HotelDetail() {
   }
 
   const phoneHref = `tel:${(hotel.info.phone || '').replace(/\s+/g, '')}`
+  const resolvedHero = resolveImg(hotel.heroImg)
+
+  const hotelSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Hotel',
+      name: hotel.name,
+      description: hotel.summary || hotel.tagline,
+      image: resolvedHero || undefined,
+      priceRange: hotel.priceRange || undefined,
+      telephone: hotel.info?.phone || undefined,
+      email: hotel.info?.email || undefined,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: hotel.info?.address || 'Gondia',
+        addressLocality: 'Gondia',
+        addressRegion: 'Maharashtra',
+        addressCountry: 'IN',
+      },
+      ...(hotel.rating > 0 && hotel.reviewCount > 0
+        ? {
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: hotel.rating,
+              reviewCount: hotel.reviewCount,
+            },
+          }
+        : {}),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gondia-tourism-modernized.vercel.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Hotels', item: 'https://gondia-tourism-modernized.vercel.app/hotel' },
+        { '@type': 'ListItem', position: 3, name: hotel.name, item: `https://gondia-tourism-modernized.vercel.app/hotel/${hotel.slug}` },
+      ],
+    },
+  ]
 
   return (
     <div className="gt-place-detail gt-hotel-detail">
+      <SeoHead
+        title={`${hotel.name} — Hotel in Gondia`}
+        description={hotel.summary || hotel.tagline || `Stay at ${hotel.name} in Gondia, Maharashtra.`}
+        path={`/hotel/${hotel.slug}`}
+        image={resolvedHero}
+        schema={hotelSchema}
+      />
       <Navbar
         links={[
           { to: '/', label: 'Home' },
           { to: '/tourism', label: 'Tourism' },
+          { to: '/events', label: 'Events' },
           { to: '/hotel', label: 'Hotels' },
         ]}
       />

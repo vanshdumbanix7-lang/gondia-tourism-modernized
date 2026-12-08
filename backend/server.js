@@ -7,14 +7,20 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 const connectDB = require("./db");
+const Place = require("./models/Place");
+const Hotel = require("./models/Hotel");
+const Event = require("./models/Event");
 const User = require("./models/User");
 const Review = require("./models/Review");
 const requireAuth = require("./middleware/auth");
 const requireAdmin = require("./middleware/admin");
 const placesRouter = require("./routes/places");
 const hotelsRouter = require("./routes/hotels");
+const eventsRouter = require("./routes/events");
 const adminPlacesRouter = require("./routes/adminPlaces");
 const adminHotelsRouter = require("./routes/adminHotels");
+const adminEventsRouter = require("./routes/adminEvents");
+const chatRouter = require("./routes/chat");
 
 const app = express();
 app.use(cors({
@@ -366,11 +372,63 @@ app.get("/api/my-reviews", requireAuth, async (req, res) => {
 // these instead of importing src/data/places.js / src/data/hotels.js.
 app.use("/api/places", placesRouter);
 app.use("/api/hotels", hotelsRouter);
+app.use("/api/events", eventsRouter);
+app.use("/api/chat", chatRouter);
 
-// Admin-only CRUD for the same data — see routes/adminPlaces.js and
-// routes/adminHotels.js. Both are gated by requireAdmin internally.
+// Admin-only CRUD for the same data — see routes/adminPlaces.js,
+// routes/adminHotels.js and routes/adminEvents.js. Gated by requireAdmin internally.
 app.use("/api/admin/places", adminPlacesRouter);
 app.use("/api/admin/hotels", adminHotelsRouter);
+app.use("/api/admin/events", adminEventsRouter);
+
+// Dynamic XML sitemap covering static routes + live Places, Hotels & Events
+app.get("/sitemap.xml", async (req, res) => {
+  try {
+    const baseUrl = (process.env.FRONTEND_URL || "https://gondia-tourism-modernized.vercel.app").replace(/\/+$/, "");
+    const [places, hotels, events] = await Promise.all([
+      Place.find({}, "slug updatedAt").lean(),
+      Hotel.find({}, "slug updatedAt").lean(),
+      Event.find({}, "slug updatedAt").lean(),
+    ]);
+
+    const staticPaths = [
+      { loc: "/", changefreq: "weekly", priority: "1.0" },
+      { loc: "/tourism", changefreq: "weekly", priority: "0.9" },
+      { loc: "/waterfall", changefreq: "weekly", priority: "0.8" },
+      { loc: "/nature-wildlife", changefreq: "weekly", priority: "0.8" },
+      { loc: "/funparks", changefreq: "weekly", priority: "0.8" },
+      { loc: "/hotel", changefreq: "weekly", priority: "0.8" },
+      { loc: "/events", changefreq: "daily", priority: "0.8" },
+      { loc: "/about", changefreq: "monthly", priority: "0.7" },
+      { loc: "/services", changefreq: "monthly", priority: "0.6" },
+    ];
+
+    const urlNodes = [
+      ...staticPaths.map(
+        (u) => `  <url>\n    <loc>${baseUrl}${u.loc}</loc>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+      ),
+      ...places.map(
+        (p) =>
+          `  <url>\n    <loc>${baseUrl}/place/${encodeURIComponent(p.slug)}</loc>\n    ${p.updatedAt ? `<lastmod>${new Date(p.updatedAt).toISOString()}</lastmod>\n    ` : ""}<changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+      ),
+      ...hotels.map(
+        (h) =>
+          `  <url>\n    <loc>${baseUrl}/hotel/${encodeURIComponent(h.slug)}</loc>\n    ${h.updatedAt ? `<lastmod>${new Date(h.updatedAt).toISOString()}</lastmod>\n    ` : ""}<changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+      ),
+      ...events.map(
+        (ev) =>
+          `  <url>\n    <loc>${baseUrl}/events/${encodeURIComponent(ev.slug)}</loc>\n    ${ev.updatedAt ? `<lastmod>${new Date(ev.updatedAt).toISOString()}</lastmod>\n    ` : ""}<changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>`
+      ),
+    ];
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlNodes.join("\n")}\n</urlset>`;
+    res.header("Content-Type", "application/xml");
+    return res.send(xml);
+  } catch (err) {
+    console.error("Sitemap error:", err.message);
+    return res.status(500).send("Could not generate sitemap");
+  }
+});
 
 /* ------------------------------- ADMIN ------------------------------- */
 // Everything below requires the hardcoded admin login (see /signin above).

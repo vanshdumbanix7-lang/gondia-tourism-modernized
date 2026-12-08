@@ -4,9 +4,12 @@ import { authFetch, clearAuth } from '../utils/auth.js'
 import { CATEGORY_META } from '../data/categoryMeta.js'
 import { adminListPlaces, adminCreatePlace, adminUpdatePlace, adminDeletePlace } from '../api/adminPlaces.js'
 import { adminListHotels, adminCreateHotel, adminUpdateHotel, adminDeleteHotel } from '../api/adminHotels.js'
+import { adminListEvents, adminCreateEvent, adminUpdateEvent, adminDeleteEvent } from '../api/adminEvents.js'
 import { resolveImg } from '../utils/image.js'
 import PlaceForm from '../components/admin/PlaceForm.jsx'
 import HotelForm from '../components/admin/HotelForm.jsx'
+import EventForm from '../components/admin/EventForm.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import '../styles/dashboard.css'
 import '../styles/reviews.css'
 import '../styles/admin.css'
@@ -18,6 +21,7 @@ const TABS = [
   { id: 'bookings', label: 'Manage Bookings' },
   { id: 'places', label: 'Manage Places' },
   { id: 'hotels', label: 'Manage Hotels' },
+  { id: 'events', label: 'Manage Events' },
 ]
 
 export default function Admin() {
@@ -36,8 +40,10 @@ export default function Admin() {
   // /api/admin/places and /api/admin/hotels.
   const [places, setPlaces] = useState([])
   const [hotels, setHotels] = useState([])
+  const [events, setEvents] = useState([])
   const [placeView, setPlaceView] = useState({ mode: 'list' }) // { mode: 'list' } | { mode: 'create' } | { mode: 'edit', place }
   const [hotelView, setHotelView] = useState({ mode: 'list' })
+  const [eventView, setEventView] = useState({ mode: 'list' })
   const [formSubmitting, setFormSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
 
@@ -48,13 +54,14 @@ export default function Admin() {
       setLoading(true)
       setError('')
       try {
-        const [overviewRes, usersRes, reviewsRes, bookingsRes, placesData, hotelsData] = await Promise.all([
+        const [overviewRes, usersRes, reviewsRes, bookingsRes, placesData, hotelsData, eventsData] = await Promise.all([
           authFetch('/api/admin/overview'),
           authFetch('/api/admin/users'),
           authFetch('/api/admin/reviews'),
           authFetch('/api/admin/bookings'),
           adminListPlaces(),
           adminListHotels(),
+          adminListEvents(),
         ])
         const [overviewData, usersData, reviewsData, bookingsData] = await Promise.all([
           overviewRes.json(),
@@ -71,6 +78,7 @@ export default function Admin() {
         if (bookingsData.success) setBookings(bookingsData.bookings)
         setPlaces(placesData)
         setHotels(hotelsData)
+        setEvents(eventsData)
 
         if (!overviewData.success) setError('Could not load admin data. Try signing in again.')
       } catch {
@@ -214,6 +222,45 @@ export default function Admin() {
     }
   }
 
+  // ---------------------------------------------------------------------
+  // Events CRUD
+  // ---------------------------------------------------------------------
+  const submitEvent = async (payload) => {
+    setFormSubmitting(true)
+    setFormError('')
+    try {
+      const isEdit = eventView.mode === 'edit'
+      const data = isEdit ? await adminUpdateEvent(eventView.event._id, payload) : await adminCreateEvent(payload)
+      if (!data.success) {
+        setFormError(data.message || 'Could not save that event.')
+        return
+      }
+      setEvents((prev) => {
+        if (isEdit) return prev.map((ev) => (ev._id === data.event._id ? data.event : ev))
+        return [data.event, ...prev]
+      })
+      setEventView({ mode: 'list' })
+    } catch {
+      setFormError('Could not reach the server. Please try again.')
+    } finally {
+      setFormSubmitting(false)
+    }
+  }
+
+  const deleteEvent = async (ev) => {
+    if (!window.confirm(`Delete "${ev.title}"? This cannot be undone.`)) return
+    setBusyId(ev._id)
+    try {
+      const data = await adminDeleteEvent(ev._id)
+      if (data.success) setEvents((prev) => prev.filter((item) => item._id !== ev._id))
+      else setError(data.message || 'Could not delete that event.')
+    } catch {
+      setError('Could not delete that event right now.')
+    } finally {
+      setBusyId(null)
+    }
+  }
+
   const categoryCounts = Object.keys(CATEGORY_META).map((id) => ({
     id,
     ...CATEGORY_META[id],
@@ -222,6 +269,7 @@ export default function Admin() {
 
   return (
     <div className="gt-dashboard">
+      <SeoHead title="Site Administration" description="Admin panel for Gondia Tourism." path="/admin" noindex />
       <aside className="dash-sidebar">
         <Link to="/" className="dash-sidebar-logo">
           <span className="dash-sidebar-logo-mark">GT</span>
@@ -600,6 +648,77 @@ export default function Admin() {
                       serverError={formError}
                       onSubmit={submitHotel}
                       onCancel={() => { setFormError(''); setHotelView({ mode: 'list' }) }}
+                    />
+                  </>
+                )}
+              </div>
+            )}
+
+            {tab === 'events' && (
+              <div className="dash-card dash-card-wide">
+                {eventView.mode === 'list' ? (
+                  <>
+                    <div className="dash-card-head">
+                      <h2>Events ({events.length})</h2>
+                      <button type="button" className="dash-btn-primary" onClick={() => setEventView({ mode: 'create' })}>
+                        + Add Event
+                      </button>
+                    </div>
+
+                    <div className="admin-table-wrap">
+                      <table className="admin-table">
+                        <thead>
+                          <tr>
+                            <th>Poster</th>
+                            <th>Title</th>
+                            <th>Dates</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {events.map((ev) => (
+                            <tr key={ev._id}>
+                              <td>{ev.posterImg && <img className="admin-thumb" src={resolveImg(ev.posterImg)} alt={ev.title} />}</td>
+                              <td>
+                                <Link to={`/events/${ev.slug}`}>{ev.title}</Link>
+                                {ev.isSample && <span className="admin-subtext" style={{ display: 'block' }}>Demo / Sample Event</span>}
+                              </td>
+                              <td>
+                                {new Date(ev.startDate).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' })}
+                              </td>
+                              <td>{ev.location}</td>
+                              <td><span className="admin-badge">{ev.status}</span></td>
+                              <td className="admin-actions-cell">
+                                <button type="button" className="admin-edit-btn" onClick={() => { setFormError(''); setEventView({ mode: 'edit', event: ev }) }}>
+                                  Edit
+                                </button>
+                                <button type="button" className="admin-danger-btn" onClick={() => deleteEvent(ev)} disabled={busyId === ev._id}>
+                                  {busyId === ev._id ? 'Deleting...' : 'Delete'}
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                          {events.length === 0 && (
+                            <tr><td colSpan={6} className="dash-empty">No events yet — add your first one above.</td></tr>
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="dash-card-head">
+                      <h2>{eventView.mode === 'edit' ? `Edit "${eventView.event.title}"` : 'Add a New Event'}</h2>
+                    </div>
+                    <EventForm
+                      key={eventView.mode === 'edit' ? eventView.event._id : 'create'}
+                      initialEvent={eventView.mode === 'edit' ? eventView.event : null}
+                      submitting={formSubmitting}
+                      serverError={formError}
+                      onSubmit={submitEvent}
+                      onCancel={() => { setFormError(''); setEventView({ mode: 'list' }) }}
                     />
                   </>
                 )}

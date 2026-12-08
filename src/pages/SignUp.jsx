@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { API_URL, setAuth } from '../utils/auth.js'
+import SeoHead from '../components/SeoHead.jsx'
 import '../styles/sign.css'
 
 export default function SignUp() {
@@ -72,6 +73,7 @@ export default function SignUp() {
 
   return (
     <div className="gt-sign">
+      <SeoHead title="Create Account" description="Create a Gondia Tourism traveller account to save places and plan trips." path="/signup" noindex />
       <h1>Create Your Account</h1>
 
       <form className="container" onSubmit={handleSubmit}>

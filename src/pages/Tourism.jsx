@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import { LoadingState, ErrorState } from '../components/DataState.jsx'
 import { CATEGORY_META } from '../data/categoryMeta.js'
 import { fetchPlaces } from '../api/places.js'
@@ -59,10 +60,22 @@ export default function Tourism() {
 
   return (
     <div className="gt-tourism">
+      <SeoHead
+        title="Places to Visit in Gondia"
+        description="Explore top tourist places in Gondia, Maharashtra — monsoon waterfalls, Navegaon National Park, Nagzira Wildlife Sanctuary, lakes, caves and family fun parks."
+        path="/tourism"
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: 'Places to Visit in Gondia, Maharashtra',
+          description: 'Curated directory of waterfalls, wildlife sanctuaries, nature spots, and family fun parks in Gondia.',
+        }}
+      />
       <Navbar
         links={[
           { to: '/', label: 'Home' },
           { to: '/tourism', label: 'Tourism' },
+          { to: '/events', label: 'Events' },
           { to: '/hotel', label: 'Hotels' },
           { to: '/about', label: 'About' },
         ]}

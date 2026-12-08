@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import { LoadingState, ErrorState } from '../components/DataState.jsx'
 import { fetchPlaces } from '../api/places.js'
 import { resolveImg } from '../utils/image.js'
@@ -25,11 +26,17 @@ export default function NatureWildlife() {
 
   return (
     <div className="gt-nature-wildlife">
+      <SeoHead
+        title="Nature & Wildlife in Gondia"
+        description="Explore Navegaon National Park, Nagzira Wildlife Sanctuary, New Nagzira Tiger Reserve, Itiadoh Dam, Kachargadh Caves and forest trails in Gondia, Maharashtra."
+        path="/nature-wildlife"
+      />
       <Navbar
         links={[
           { to: '/', label: 'Home' },
           { to: '/tourism', label: 'Tourism' },
           { to: '/nature-wildlife', label: 'Nature & Wildlife' },
+          { to: '/events', label: 'Events' },
           { to: '/hotel', label: 'Hotels' },
         ]}
       />

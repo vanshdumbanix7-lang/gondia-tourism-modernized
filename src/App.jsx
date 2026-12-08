@@ -11,6 +11,8 @@ import SignIn from './pages/SignIn.jsx'
 import SignUp from './pages/SignUp.jsx'
 import Waterfall from './pages/Waterfall.jsx'
 import PlaceDetail from './pages/PlaceDetail.jsx'
+import Events from './pages/Events.jsx'
+import EventDetail from './pages/EventDetail.jsx'
 import SearchResults from './pages/SearchResults.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Admin from './pages/Admin.jsx'
@@ -18,6 +20,7 @@ import NotFound from './pages/NotFound.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import AdminRoute from './components/AdminRoute.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
+import ChatWidget from './components/ChatWidget.jsx'
 
 function App() {
   return (
@@ -36,6 +39,8 @@ function App() {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/waterfall" element={<Waterfall />} />
         <Route path="/place/:slug" element={<PlaceDetail />} />
+        <Route path="/events" element={<Events />} />
+        <Route path="/events/:slug" element={<EventDetail />} />
         <Route path="/search" element={<SearchResults />} />
         <Route
           path="/dashboard"
@@ -55,6 +60,7 @@ function App() {
         />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <ChatWidget />
     </>
   )
 }

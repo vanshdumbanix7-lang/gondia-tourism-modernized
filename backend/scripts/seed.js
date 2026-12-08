@@ -3,6 +3,7 @@ require("dotenv").config();
 const connectDB = require("../db");
 const Place = require("../models/Place");
 const Hotel = require("../models/Hotel");
+const Event = require("../models/Event");
 
 // ---------------------------------------------------------------------
 // One-time (safe to re-run) migration of the old static content from
@@ -1247,6 +1248,33 @@ const HOTELS = [
   }
 ];
 
+const EVENTS = [
+  {
+    "slug": "new-year-party-jalaram-lawns",
+    "title": "New Year Party at Jalaram Lawns",
+    "category": "celebration",
+    "posterImg": "/uploads/seed/hotel-embedded-1.jpg",
+    "startDate": new Date("2026-12-31T00:00:00+05:30"),
+    "endDate": new Date("2026-12-31T23:59:59+05:30"),
+    "startTime": "8:00 PM",
+    "endTime": "12:30 AM",
+    "location": "Jalaram Lawns, Gondia, Maharashtra",
+    "shortDescription": "Demo event listing for a New Year's Eve celebration at Jalaram Lawns in Gondia with music, lighting, and festive dining.",
+    "description": [
+      "This is a sample/demo event listing created to showcase how upcoming events appear on the Gondia Tourism Events portal.",
+      "Scheduled for New Year's Eve at Jalaram Lawns in Gondia, the layout demonstrates event date tracking, automatic Ongoing/Upcoming/Completed status calculation, venue details, and full Admin Panel management."
+    ],
+    "highlights": [
+      "Sample / Demo Event for testing & preview",
+      "Automatic status updates based on IST event dates",
+      "Editable or removable anytime via the /admin panel"
+    ],
+    "organizer": "Demo Event Listing (Manage via Admin Panel)",
+    "entryInfo": "Demo Listing — Check with venue for actual passes",
+    "isSample": true
+  }
+];
+
 async function seed() {
   await connectDB();
 
@@ -1280,8 +1308,24 @@ async function seed() {
     }
   }
 
+  let eventsCreated = 0;
+  let eventsUpdated = 0;
+  for (const event of EVENTS) {
+    const result = await Event.findOneAndUpdate(
+      { slug: event.slug },
+      { $set: event },
+      { upsert: true, new: true, setDefaultsOnInsert: true, rawResult: true }
+    );
+    if (result.lastErrorObject?.updatedExisting) {
+      eventsUpdated += 1;
+    } else {
+      eventsCreated += 1;
+    }
+  }
+
   console.log(`Places: ${placesCreated} created, ${placesUpdated} updated (${PLACES.length} total).`);
   console.log(`Hotels: ${hotelsCreated} created, ${hotelsUpdated} updated (${HOTELS.length} total).`);
+  console.log(`Events: ${eventsCreated} created, ${eventsUpdated} updated (${EVENTS.length} total).`);
   console.log("Seed complete.");
   process.exit(0);
 }

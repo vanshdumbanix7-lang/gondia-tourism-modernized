@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import ReviewSection from '../components/ReviewSection.jsx'
 import { LoadingState, ErrorState } from '../components/DataState.jsx'
@@ -68,14 +69,50 @@ export default function PlaceDetail() {
   }
 
   const category = CATEGORY_META[place.category]
+  const resolvedHero = resolveImg(place.heroImg)
+
+  const placeSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'TouristAttraction',
+      name: place.name,
+      description: place.summary || place.tagline,
+      image: resolvedHero || undefined,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: place.info?.location || 'Gondia',
+        addressRegion: 'Maharashtra',
+        addressCountry: 'IN',
+      },
+      isAccessibleForFree: place.info?.entryFee?.toLowerCase() === 'free' ? true : undefined,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gondia-tourism-modernized.vercel.app/' },
+        { '@type': 'ListItem', position: 2, name: 'Tourism', item: 'https://gondia-tourism-modernized.vercel.app/tourism' },
+        { '@type': 'ListItem', position: 3, name: category.label, item: `https://gondia-tourism-modernized.vercel.app${category.link}` },
+        { '@type': 'ListItem', position: 4, name: place.name, item: `https://gondia-tourism-modernized.vercel.app/place/${place.slug}` },
+      ],
+    },
+  ]
 
   return (
     <div className="gt-place-detail">
+      <SeoHead
+        title={`${place.name} — ${category.label}`}
+        description={place.summary || place.tagline || `Visit ${place.name} in Gondia, Maharashtra.`}
+        path={`/place/${place.slug}`}
+        image={resolvedHero}
+        schema={placeSchema}
+      />
       <Navbar
         links={[
           { to: '/', label: 'Home' },
           { to: '/tourism', label: 'Tourism' },
           { to: category.link, label: category.label },
+          { to: '/events', label: 'Events' },
           { to: '/hotel', label: 'Hotels' },
         ]}
       />

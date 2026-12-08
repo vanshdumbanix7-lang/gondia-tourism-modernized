@@ -6,6 +6,7 @@ import { fetchPlaces } from '../api/places.js'
 import { fetchHotels } from '../api/hotels.js'
 import { resolveImg } from '../utils/image.js'
 import StarRating from '../components/StarRating.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import '../styles/dashboard.css'
 import '../styles/reviews.css'
 
@@ -235,6 +236,7 @@ export default function Dashboard() {
 
   return (
     <div className="gt-dashboard">
+      <SeoHead title="Traveller Dashboard" description="Manage your saved places, trip plans and reviews." path="/dashboard" noindex />
       <aside className="dash-sidebar">
         <Link to="/" className="dash-sidebar-logo">
           <span className="dash-sidebar-logo-mark">GT</span>
@@ -392,6 +394,7 @@ export default function Dashboard() {
                     <Link to="/nature-wildlife">🌿 Nature &amp; Wildlife</Link>
                     <Link to="/funparks">🎢 Fun Parks</Link>
                     <Link to="/hotel">🏨 Hotels</Link>
+                    <Link to="/events">📅 Events</Link>
                   </div>
                 </div>
               </div>

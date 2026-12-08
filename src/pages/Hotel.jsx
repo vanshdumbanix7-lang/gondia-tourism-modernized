@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import { LoadingState, ErrorState } from '../components/DataState.jsx'
 import { fetchHotels } from '../api/hotels.js'
 import { resolveImg } from '../utils/image.js'
@@ -54,10 +55,16 @@ export default function Hotel() {
 
   return (
     <div className="gt-hotel">
+      <SeoHead
+        title="Hotels & Stays in Gondia"
+        description="Browse comfortable hotels and stays in Gondia, Maharashtra with price ranges, ratings, amenities and contact details."
+        path="/hotel"
+      />
       <Navbar
         links={[
           { to: '/', label: 'Home' },
           { to: '/tourism', label: 'Tourism' },
+          { to: '/events', label: 'Events' },
           { to: '/hotel', label: 'Hotels' },
         ]}
       />

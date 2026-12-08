@@ -1,9 +1,15 @@
 import Navbar from '../components/Navbar.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import '../styles/stylehome.css'
 
 export default function Services() {
   return (
     <div className="gt-home">
+      <SeoHead
+        title="Our Services"
+        description="Explore hotel stays, tourist attractions, and family fun parks in Gondia, Maharashtra."
+        path="/services"
+      />
       <Navbar
         links={[
           { to: '/', label: 'Home' },

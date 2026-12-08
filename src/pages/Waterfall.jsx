@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import { LoadingState, ErrorState } from '../components/DataState.jsx'
 import { fetchPlaces } from '../api/places.js'
 import { resolveImg } from '../utils/image.js'
@@ -25,11 +26,17 @@ export default function Waterfall() {
 
   return (
     <div className="gt-waterfall">
+      <SeoHead
+        title="Waterfalls Near Gondia"
+        description="Discover scenic monsoon waterfalls near Gondia, Maharashtra including Godri Waterfall, Hazra Falls, Duglai Waterfall and more with timings and visitor tips."
+        path="/waterfall"
+      />
       <Navbar
         links={[
           { to: '/', label: 'Home' },
           { to: '/tourism', label: 'Tourism' },
           { to: '/waterfall', label: 'Waterfalls' },
+          { to: '/events', label: 'Events' },
           { to: '/hotel', label: 'Hotels' },
         ]}
       />

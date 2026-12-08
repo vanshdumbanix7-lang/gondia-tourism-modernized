@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import '../styles/notfound.css'
 
 export default function NotFound() {
   return (
     <div className="gt-notfound">
+      <SeoHead title="Page Not Found" description="The page you requested could not be found on Gondia Tourism." path="/404" noindex />
       <Navbar
         links={[
           { to: '/', label: 'Home' },

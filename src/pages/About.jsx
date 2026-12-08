@@ -1,15 +1,34 @@
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import SeoHead from '../components/SeoHead.jsx'
+import FaqSection from '../components/FaqSection.jsx'
+import { buildFaqSchema } from '../data/gondiaFaq.js'
 import '../styles/about.css'
 
 export default function About() {
   return (
     <section className="gt-about">
+      <SeoHead
+        title="About Gondia Tourism"
+        description="Learn about Gondia, the Rice City of Maharashtra — its forests, Navegaon National Park, wildlife sanctuaries, lakes, and responsible eco-tourism mission."
+        path="/about"
+        schema={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'TouristDestination',
+            name: 'Gondia, Maharashtra',
+            description: 'Gondia is a forested district in northeastern Maharashtra known as the Rice City of Maharashtra, home to Navegaon National Park, Nagzira Wildlife Sanctuary, waterfalls, and lakes.',
+            touristType: ['Eco-tourism', 'Wildlife', 'Nature', 'Family travel'],
+          },
+          buildFaqSchema(),
+        ]}
+      />
       <Navbar
         links={[
           { to: '/', label: 'Home' },
           { to: '/about', label: 'About' },
           { to: '/tourism', label: 'Tourism' },
+          { to: '/events', label: 'Events' },
           { to: '/hotel', label: 'Hotels' },
         ]}
       />
@@ -108,6 +127,8 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      <FaqSection />
 
       <Footer text="© 2026 Gondia Tourism | About Us" />
     </section>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import { LoadingState, ErrorState } from '../components/DataState.jsx'
 import { fetchPlaces } from '../api/places.js'
 import { resolveImg } from '../utils/image.js'
@@ -24,11 +25,17 @@ export default function FunParks() {
 
   return (
     <div className="gt-funparks">
+      <SeoHead
+        title="Fun Parks & Water Parks in Gondia"
+        description="Find family-friendly fun parks, water parks and agro-tourism spots around Gondia, Maharashtra including timings and entry information."
+        path="/funparks"
+      />
       <Navbar
         links={[
           { to: '/', label: 'Home' },
           { to: '/tourism', label: 'Tourism' },
           { to: '/funparks', label: 'Fun Parks' },
+          { to: '/events', label: 'Events' },
           { to: '/hotel', label: 'Hotels' },
         ]}
       />

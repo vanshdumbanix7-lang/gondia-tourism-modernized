@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
+import SeoHead from '../components/SeoHead.jsx'
 import { LoadingState, ErrorState } from '../components/DataState.jsx'
 import { CATEGORY_META } from '../data/categoryMeta.js'
 import { fetchPlaces } from '../api/places.js'
@@ -67,10 +68,17 @@ export default function SearchResults() {
 
   return (
     <div className="gt-search">
+      <SeoHead
+        title={q ? `Search: ${q}` : 'Search Gondia Tourism'}
+        description="Search tourist attractions, waterfalls, wildlife sanctuaries, fun parks and hotels in Gondia, Maharashtra."
+        path="/search"
+        noindex
+      />
       <Navbar
         links={[
           { to: '/', label: 'Home' },
           { to: '/tourism', label: 'Tourism' },
+          { to: '/events', label: 'Events' },
           { to: '/hotel', label: 'Hotels' },
         ]}
       />

@@ -1,7 +1,13 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
+import HeroSlider from '../components/HeroSlider.jsx'
+import SeoHead from '../components/SeoHead.jsx'
+import FaqSection from '../components/FaqSection.jsx'
+import { buildFaqSchema } from '../data/gondiaFaq.js'
+import { fetchEvents } from '../api/events.js'
+import { resolveImg } from '../utils/image.js'
 import gondiaLogo from '../assets/gondia1.jpg'
-import heroImg from '../assets/home.jpeg'
 import forestImg from '../assets/forest.jpg'
 import waterfallImg from '../assets/waterfall.jpg'
 import wildlifeImg from '../assets/wildlife.jpg'
@@ -38,37 +44,80 @@ const TESTIMONIALS = [
   { name: 'Sneha & Family', place: 'Mumbai', quote: 'Perfect weekend getaway — kids loved the fun park, and we loved the peaceful lakeside stay.' },
 ]
 
+const HOME_SCHEMA = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Gondia Tourism',
+    url: 'https://gondia-tourism-modernized.vercel.app/',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://gondia-tourism-modernized.vercel.app/search?q={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristDestination',
+    name: 'Gondia, Maharashtra',
+    alternateName: 'Rice City of Maharashtra',
+    description:
+      'Gondia is a forested lake district in northeastern Maharashtra known for Navegaon National Park, Nagzira Wildlife Sanctuary, monsoon waterfalls, Itiadoh Dam and Kachargadh Caves.',
+    url: 'https://gondia-tourism-modernized.vercel.app/',
+    touristType: ['Nature lovers', 'Wildlife photographers', 'Monsoon travellers', 'Families'],
+  },
+  buildFaqSchema(),
+]
+
+function formatEventDate(dateStr) {
+  return new Date(dateStr).toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
 export default function Home() {
+  const [featuredEvents, setFeaturedEvents] = useState([])
+
+  useEffect(() => {
+    let cancelled = false
+    fetchEvents()
+      .then((data) => {
+        if (cancelled) return
+        const active = [...(data.ongoing || []), ...(data.upcoming || [])]
+        setFeaturedEvents(active.slice(0, 3))
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
   return (
     <div className="gt-home">
+      <SeoHead
+        title="Gondia Tourism — Forests, Wildlife, Waterfalls & Stays"
+        description="Official-style guide to Gondia Tourism in Maharashtra: explore monsoon waterfalls, Navegaon National Park, Nagzira Wildlife Sanctuary, fun parks, local events and comfortable hotels."
+        path="/"
+        schema={HOME_SCHEMA}
+      />
+
       <Navbar
         logoImg={gondiaLogo}
-        showSearch={false}
+        showSearch={true}
         links={[
           { to: '/', label: 'Home' },
           { to: '/about', label: 'About us' },
           { to: '/tourism', label: 'Tourism' },
+          { to: '/events', label: 'Events' },
           { to: '/hotel', label: 'Hotels' },
           { to: '#contact', label: 'Contact', hash: true },
         ]}
       />
 
-      <div className="hero">
-        <div className="hero-bg" style={{ backgroundImage: `url(${heroImg})` }} />
-        <div className="overlay">
-          <span className="hero-badge">Rice City of Maharashtra</span>
-          <h1>Explore Gondia Tourism</h1>
-          <p>Waterfalls, wildlife safaris and quiet green escapes — all within reach.</p>
-          <div className="hero-actions">
-            <Link to="/tourism">
-              <button className="hero-btn-primary">Explore Now</button>
-            </Link>
-            <Link to="/hotel">
-              <button className="hero-btn-secondary">Find a Stay</button>
-            </Link>
-          </div>
-        </div>
-      </div>
+      <HeroSlider />
 
       <section className="stats-strip">
         {STATS.map((s) => (
@@ -93,7 +142,8 @@ export default function Home() {
           <div className="tour-card">
             <img
               src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80"
-              alt="About Gondia"
+              alt="Lush green forest trails in Gondia, Maharashtra"
+              loading="lazy"
             />
             <div className="tour-content">
               <span className="card-tag">OUR STORY</span>
@@ -112,7 +162,8 @@ export default function Home() {
           <div className="tour-card reverse">
             <img
               src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=1200&q=80"
-              alt="Where to go"
+              alt="Scenic hills and forest valleys near Gondia attractions"
+              loading="lazy"
             />
             <div className="tour-content">
               <span className="card-tag">ADVENTURE AWAITS</span>
@@ -131,7 +182,8 @@ export default function Home() {
           <div className="tour-card">
             <img
               src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
-              alt="Where to live"
+              alt="Comfortable hotel and resort stays in Gondia"
+              loading="lazy"
             />
             <div className="tour-content">
               <span className="card-tag">REST & RECHARGE</span>
@@ -192,6 +244,53 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="home-events-section">
+        <div className="home-events-inner">
+          <div className="home-events-head">
+            <div>
+              <span className="section-tag">HAPPENING IN GONDIA</span>
+              <h2>Ongoing &amp; Upcoming Events</h2>
+            </div>
+            <Link to="/events" className="home-events-all">
+              View all events →
+            </Link>
+          </div>
+
+          {featuredEvents.length > 0 ? (
+            <div className="home-events-grid">
+              {featuredEvents.map((ev) => (
+                <Link to={`/events/${ev.slug}`} className="home-event-card" key={ev.slug}>
+                  {ev.posterImg && (
+                    <div className="home-event-media">
+                      <img src={resolveImg(ev.posterImg)} alt={ev.title} loading="lazy" />
+                      <span className={`home-event-status status-${ev.status}`}>
+                        {ev.status === 'ongoing' ? 'Ongoing' : 'Upcoming'}
+                      </span>
+                    </div>
+                  )}
+                  <div className="home-event-body">
+                    <div className="home-event-meta">
+                      <span>{formatEventDate(ev.startDate)}</span>
+                      {ev.isSample && <span className="home-event-sample">Demo Event</span>}
+                    </div>
+                    <h3>{ev.title}</h3>
+                    <p className="home-event-loc">📍 {ev.location}</p>
+                    <p>{ev.shortDescription}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <div className="home-events-empty">
+              <p>Check our Events calendar for ongoing festivals, eco-tourism gatherings and upcoming celebrations in Gondia.</p>
+              <Link to="/events" className="home-events-all">Open Events Calendar →</Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <FaqSection />
+
       <section className="contact-section" id="contact">
         <div className="contact-inner">
           <div className="contact-text">
@@ -248,6 +347,9 @@ export default function Home() {
             </p>
             <p>
               <Link to="/tourism">Tourism</Link>
+            </p>
+            <p>
+              <Link to="/events">Events</Link>
             </p>
             <p>
               <a href="#contact">Contact</a>

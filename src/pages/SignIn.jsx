@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { API_URL, setAuth } from '../utils/auth.js'
+import SeoHead from '../components/SeoHead.jsx'
 import '../styles/sign.css'
 
 export default function SignIn() {
@@ -49,6 +50,7 @@ export default function SignIn() {
 
   return (
     <div className="gt-sign">
+      <SeoHead title="Sign In" description="Sign in to your Gondia Tourism traveller account." path="/signin" noindex />
       <h1>Welcome Back</h1>
 
       <form className="container" onSubmit={handleSubmit}>
